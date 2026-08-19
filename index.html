@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anupam Ojha – Resume</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 11px;
+    line-height: 1.45;
+    color: #1a1a1a;
+    background: #e8e8e8;
+    padding: 24px;
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    background: #ffffff;
+    margin: 0 auto;
+    padding: 14mm 15mm 12mm;
+    box-shadow: 0 4px 32px rgba(0,0,0,0.18);
+  }
+
+  /* ── HEADER ── */
+  .header { margin-bottom: 9px; }
+  .header-name {
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    color: #0f0f0f;
+  }
+  .header-title {
+    font-size: 11.5px;
+    font-weight: 400;
+    color: #555;
+    margin-top: 2px;
+    letter-spacing: 0.1px;
+  }
+  .header-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin-top: 5px;
+    font-size: 10px;
+    color: #444;
+    align-items: center;
+  }
+  .header-contact a {
+    color: #1a56c4;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .header-contact a:hover { text-decoration: underline; }
+  .contact-sep { color: #ccc; }
+
+  /* ── DIVIDERS ── */
+  .rule-heavy {
+    border: none;
+    border-top: 1.8px solid #111;
+    margin: 7px 0 6px;
+  }
+  .rule-light {
+    border: none;
+    border-top: 0.5px solid #d8d8d8;
+    margin: 6px 0 5px;
+  }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 5px;
+  }
+
+  /* ── SUMMARY ── */
+  .summary {
+    font-size: 10.5px;
+    line-height: 1.55;
+    color: #2a2a2a;
+  }
+
+  /* ── PROJECTS ── */
+  .project { margin-bottom: 7px; }
+  .project:last-child { margin-bottom: 0; }
+
+  .proj-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 1px;
+  }
+  .proj-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: #0f0f0f;
+  }
+  .proj-name a {
+    color: #1a56c4;
+    text-decoration: none;
+    border-bottom: 1px solid #9db8e8;
+  }
+  .proj-name a:hover { border-bottom-color: #1a56c4; }
+  .proj-date {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9.5px;
+    color: #777;
+    white-space: nowrap;
+  }
+  .proj-stack {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    color: #5a6a8a;
+    margin-bottom: 2px;
+    line-height: 1.4;
+  }
+  .proj-desc {
+    font-size: 10px;
+    line-height: 1.55;
+    color: #333;
+  }
+
+  /* ── SKILLS ── */
+  .skills-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .skills-table tr td {
+    padding: 1.5px 0;
+    vertical-align: top;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+  .skill-cat {
+    font-weight: 600;
+    color: #555;
+    white-space: nowrap;
+    padding-right: 12px !important;
+    width: 96px;
+  }
+  .skill-val { color: #1a1a1a; }
+
+  /* ── EDUCATION ── */
+  .edu-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .edu-degree {
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .edu-date {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9.5px;
+    color: #777;
+    white-space: nowrap;
+  }
+  .edu-sub {
+    font-size: 10px;
+    color: #555;
+    margin-top: 1px;
+  }
+
+  /* ── CERTS ── */
+  .cert-list {
+    display: flex;
+    gap: 0 28px;
+    flex-wrap: wrap;
+  }
+  .cert-item { font-size: 10px; line-height: 1.6; }
+  .cert-name { font-weight: 600; color: #0f0f0f; }
+  .cert-src { color: #777; }
+
+  /* ── SECTION SPACING ── */
+  .section { margin-bottom: 7px; }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: white; padding: 0; }
+    .page {
+      box-shadow: none;
+      margin: 0;
+      padding: 12mm 14mm 10mm;
+      width: 100%;
+      min-height: auto;
+    }
+    .print-btn { display: none !important; }
+    a { color: #1a56c4 !important; }
+  }
+
+  /* ── PRINT BUTTON (screen only) ── */
+  .print-btn {
+    display: block;
+    width: 210mm;
+    margin: 0 auto 14px;
+    text-align: right;
+  }
+  .print-btn button {
+    background: #1a1a1a;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    letter-spacing: 0.2px;
+  }
+  .print-btn button:hover { background: #333; }
+  .print-btn span {
+    font-size: 10px;
+    color: #888;
+    margin-right: 10px;
+  }
+</style>
+</head>
+<body>
+
+<div class="print-btn">
+  <span>In print dialog → Save as PDF → Margins: None → Background graphics: ON</span>
+  <button onclick="window.print()">⬇ Save as PDF</button>
+</div>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-name">Anupam Ojha</div>
+    <div class="header-title">Software Engineer Intern · Java · Backend Systems &amp; Scalable Architecture</div>
+    <div class="header-contact">
+      <span>✉ <a href="mailto:anupamojha078@gmail.com">anupamojha078@gmail.com</a></span>
+      <span class="contact-sep">·</span>
+      <span>📍 Bhopal, Madhya Pradesh, India</span>
+      <span class="contact-sep">·</span>
+      <a href="https://www.linkedin.com/in/anupam-ojha-2831aa329/" target="_blank">LinkedIn ↗</a>
+      <span class="contact-sep">·</span>
+      <a href="https://github.com/Anupam078" target="_blank">GitHub ↗</a>
+      <span class="contact-sep">·</span>
+      <a href="https://livelink.cv/anupamojha" target="_blank">Portfolio ↗</a>
+    </div>
+  </div>
+
+  <hr class="rule-heavy">
+
+  <!-- SUMMARY -->
+  <div class="section">
+    <div class="section-label">Professional Summary</div>
+    <div class="summary">
+      Computer Science undergraduate (GPA 8.7/10) with strong Data Structures & Algorithms and System Design fundamentals, and hands-on experience building production-grade backend systems in Java 21 and Spring Boot 3. Built a multi-tenant SaaS platform for Indian district courts featuring JWT security, FSM-driven workflows, distributed-systems patterns (rate limiting, idempotent scheduled jobs, audit logging), and role-based access control. Comfortable across the modern backend stack — REST APIs, relational databases, messaging systems, and containerized deployment — and looking for a Software Engineering internship to build scalable, well-architected systems.
+    </div>
+  </div>
+
+  <hr class="rule-light">
+
+  <!-- PROJECTS -->
+  <div class="section">
+    <div class="section-label">Projects</div>
+
+    <div class="project">
+      <div class="proj-top">
+        <div class="proj-name">
+          <a href="https://github.com/Anupam078/lexora-backend" target="_blank">Lexora</a>
+        </div>
+        <div class="proj-date">Apr 2026</div>
+      </div>
+      <div class="proj-stack">Java 21 · Spring Boot 3 · PostgreSQL · JWT · Spring Security · JPA · Quartz · Maven</div>
+      <div class="proj-desc">
+        Engineered a multi-tenant SaaS for Indian district courts using shared schema architecture with ThreadLocal tenant isolation and zero cross-tenant data leakage. Implemented stateless JWT auth, custom Spring Security filter chain, and RBAC (ADMIN / ADVOCATE / CLERK) with method-level access control enforced at the service layer. Designed an FSM-driven case lifecycle with immutable audit logging via Spring domain events, Quartz-scheduled idempotent SMS reminders, and soft delete for compliance-grade data retention. Built paginated REST APIs, DTO response filtering, global exception handling, and a manually implemented token bucket rate limiter.
+      </div>
+    </div>
+
+    <div class="project" style="margin-top:6px">
+      <div class="proj-top">
+        <div class="proj-name">
+          <a href="https://github.com/Anupam078/MediBrief" target="_blank">Medibrief</a>
+        </div>
+        <div class="proj-date">Jan 2026 – Mar 2026</div>
+      </div>
+      <div class="proj-stack">Java 21 · Spring Boot 3 · Generative AI · Agentic AI · PostgreSQL · JWT · Python · Ollama</div>
+      <div class="proj-desc">
+        Engineered a Java/Spring Boot backend for an intelligent medical assistant integrating local Ollama LLMs to summarize complex patient records 40% faster. Architected a multi-model Agentic AI pipeline to translate healthcare data, processing 10,000+ simulated clinical entries with 95% summarization accuracy.
+      </div>
+    </div>
+  </div>
+
+  <hr class="rule-light">
+
+  <!-- SKILLS -->
+  <div class="section">
+    <div class="section-label">Technical Skills</div>
+    <table class="skills-table">
+      <tr>
+        <td class="skill-cat">CS Fundamentals</td>
+        <td class="skill-val">DSA, System Design, Computer Networking, Android Development</td>
+      </tr>
+      <tr>
+        <td class="skill-cat">Languages</td>
+        <td class="skill-val">Java 21, Python, SQL</td>
+      </tr>
+      <tr>
+        <td class="skill-cat">Frameworks</td>
+        <td class="skill-val">Spring Boot 3, Spring Security, JPA / Hibernate, JUnit, Mockito, J2EE</td>
+      </tr>
+      <tr>
+        <td class="skill-cat">Backend</td>
+        <td class="skill-val">RESTful APIs, JWT, OAuth2, Quartz, Swagger / OpenAPI, Modular Monolithic Architecture, Microservices</td>
+      </tr>
+      <tr>
+        <td class="skill-cat">Databases</td>
+        <td class="skill-val">PostgreSQL, Redis</td>
+      </tr>
+      <tr>
+        <td class="skill-cat">DevOps &amp; Tools</td>
+        <td class="skill-val">Docker, Kubernetes, Git, GitHub Actions, Jenkins, Maven, AWS</td>
+      </tr>
+      <tr>
+        <td class="skill-cat">Messaging</td>
+        <td class="skill-val">Apache Kafka, RabbitMQ</td>
+      </tr>
+      <tr>
+        <td class="skill-cat">AI / ML</td>
+        <td class="skill-val">Generative AI, Agentic AI, Local LLM Integration (Ollama)</td>
+      </tr>
+    </table>
+  </div>
+
+  <hr class="rule-light">
+
+  <!-- EDUCATION -->
+  <div class="section">
+    <div class="section-label">Education</div>
+    <div class="edu-row">
+      <div>
+        <div class="edu-degree">B.Tech, Computer Science and Engineering</div>
+        <div class="edu-sub">Vellore Institute of Technology &nbsp;·&nbsp; GPA: 8.7 / 10</div>
+      </div>
+      <div class="edu-date">Sep 2024 – Present</div>
+    </div>
+  </div>
+
+  <hr class="rule-light">
+
+  <!-- CERTIFICATIONS -->
+  <div class="section">
+    <div class="section-label">Certifications</div>
+    <div class="cert-list">
+      <div class="cert-item">
+        <a class="cert-name" href="https://courses.ibmcep.cognitiveclass.ai/certificates/07d30bfb597c4dd1af6d7ec563ea6eb7" target="_blank" style="text-decoration:none;border-bottom:1px solid #d8e0ee;">Building Agents with Agentic AI ↗</a>
+        <span class="cert-src"> · IBM Career Education Program</span>
+      </div>
+      <div class="cert-item">
+        <a class="cert-name" href="https://brm-certview.oracle.com/ords/certview/ecertificate?ssn=OC8087260&trackId=OCI25GAIOCP&key=c572ad41c72e36ca6776e7d4e984324a7938de35" target="_blank" style="text-decoration:none;border-bottom:1px solid #d8e0ee;">OCI 2025 Certified Generative AI Professional ↗</a>
+        <span class="cert-src"> · Oracle University</span>
+      </div>
+      <div class="cert-item">
+        <span class="cert-name">Programming in Java</span>
+        <span class="cert-src"> · Vityarthi</span>
+      </div>
+      <div class="cert-item">
+        <span class="cert-name">Bits and Bytes of Computer Networking</span>
+        <span class="cert-src"> · Coursera</span>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end .page -->
+
+</body>
+</html>
